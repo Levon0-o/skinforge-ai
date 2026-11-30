@@ -62,6 +62,15 @@ export default function Home() {
     sourceCanvas.current = canvas;
   }
 
+  function startPainting(event: PointerEvent<HTMLCanvasElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    paintPixel(event);
+  }
+
+  function continuePainting(event: PointerEvent<HTMLCanvasElement>) {
+    if (event.buttons === 1) paintPixel(event);
+  }
+
   function exportSkin() {
     if (sourceCanvas.current) downloadSkin(sourceCanvas.current);
   }
@@ -100,7 +109,7 @@ export default function Home() {
           <div className="canvas-area">
             <div className="canvas-ruler top-ruler"><span>0</span><span>16</span><span>32</span><span>48</span><span>64</span></div>
             <div className="canvas-wrap">
-              <canvas ref={previewCanvas} width={64} height={64} className={generated ? "skin-canvas" : "skin-canvas canvas-hidden"} onPointerDown={paintPixel} aria-label="Editable 64 by 64 skin texture atlas" />{!generated && <div className="canvas-empty"><div className="empty-swatch">64<small>PX</small></div><strong>YOUR TEXTURE GOES HERE</strong><span>Choose a starting point and build a local draft.</span></div>}
+              <canvas ref={previewCanvas} width={64} height={64} className={generated ? "skin-canvas" : "skin-canvas canvas-hidden"} onPointerDown={startPainting} onPointerMove={continuePainting} aria-label="Editable 64 by 64 skin texture atlas" />{!generated && <div className="canvas-empty"><div className="empty-swatch">64<small>PX</small></div><strong>YOUR TEXTURE GOES HERE</strong><span>Choose a starting point and build a local draft.</span></div>}
             </div>
             <div className="canvas-ruler bottom-ruler"><span>JAVA UV ATLAS</span><span>64 × 64</span></div>
           </div>
