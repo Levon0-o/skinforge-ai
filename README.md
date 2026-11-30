@@ -1,19 +1,19 @@
-# SKINFORGE AI
+# SKINFORGE
 
-A Minecraft skin creation studio. The repository is the source of truth; Vercel can deploy the `main` branch automatically.
+A Minecraft skin texture workshop built around a pixel-first editing surface.
 
-## Current status
+## Current build
 
-**Alpha foundation (0.1.0)**
+- Responsive three-column pixel editor layout.
+- Local, rule-based 64×64 starter texture painter.
+- Alex (slim) and Steve (classic) arm selection.
+- Click-to-paint pixel editing with a selectable colour palette.
+- PNG export of the current edited 64×64 canvas.
+- No account system or external AI service is connected yet.
 
-- Next.js + TypeScript application shell.
-- Dark, responsive skin-studio interface.
-- Prompt input and quick-start presets.
-- Slim (3-pixel) / classic (4-pixel) arm width is applied to generated arm UV regions.
-- Local 64×64 PNG texture draft and export.
-- On-page preview displays the actual generated UV texture atlas with pixelated scaling.
+## Important limitations
 
-The current texture builder is deliberately a **local placeholder**, not an AI model. It does not yet produce a complete polished skin or implement a real 3D preview. AI generation, comprehensive UV validation, more detailed prompt interpretation, 3D rendering, accounts and saved collections are planned next.
+The starter texture builder interprets only a small set of prompt keywords. It is not an AI image-generation system and does not reliably understand arbitrary character descriptions. The current UV painter is an early prototype and still needs comprehensive validation against Minecraft Java's skin format and testing in-game. There is no 3D character preview yet.
 
 ## Development
 
@@ -24,10 +24,6 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Environment variables
+## Security
 
-No API keys are required for the current local prototype. Future model credentials must be stored as server-side environment variables in Vercel and must never be exposed with a `NEXT_PUBLIC_` prefix.
-
-## Deployment
-
-Import this repository into Vercel and use the default Next.js settings. Deployments from `main` can be enabled through the Vercel Git integration.
+Keep future model-provider credentials on the server in Vercel environment variables. Never expose private keys through a `NEXT_PUBLIC_` variable.
