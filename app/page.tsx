@@ -124,7 +124,7 @@ export default function Home() {
     <main className="app-shell">
       <header className="topbar">
         <a className="wordmark" href="#" aria-label="Skinforge home"><span className="mark">S</span><span>SKINFORGE<small>PIXEL WORKSHOP</small></span></a>
-        <div className="top-meta"><span className="connection"><i /> LOCAL WORKSPACE</span><span className="version">0.2 / ALPHA</span></div>
+        <div className="top-meta"><span className="connection"><i /> SERVER-SIDE AI / PIXEL EDITOR</span><span className="version">0.2 / ALPHA</span></div>
       </header>
 
       <section className="intro">
