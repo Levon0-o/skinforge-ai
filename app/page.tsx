@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createSkinTexture, downloadSkin } from "@/lib/skin-engine";
 
 const presets = [
@@ -18,12 +18,15 @@ export default function Home() {
   const [notice, setNotice] = useState("Local texture preview is ready. AI generation is not connected yet.");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  useEffect(() => {
-    if (!generated) return;
-    const texture = createSkinTexture(prompt, armModel);
-    canvasRef.current = texture;
-    setTextureUrl(texture.toDataURL("image/png"));
-  }, [armModel]);
+
+  function changeArmModel(next: "slim" | "classic") {
+    setArmModel(next);
+    if (generated) {
+      const texture = createSkinTexture(prompt, next);
+      canvasRef.current = texture;
+      setTextureUrl(texture.toDataURL("image/png"));
+    }
+  }
 
   function createDraft() {
     try {
@@ -68,7 +71,7 @@ export default function Home() {
               <div className="preset-list">{presets.map((preset) => <button className="preset" key={preset.label} onClick={() => setPrompt(preset.prompt)}>{preset.label}<span>↗</span></button>)}</div>
               <div className="divider" />
               <div className="field-label">ARM MODEL</div>
-              <div className="segmented"><button className={armModel === "slim" ? "selected" : ""} onClick={() => setArmModel("slim")}>SLIM <small>3 PIXELS</small></button><button className={armModel === "classic" ? "selected" : ""} onClick={() => setArmModel("classic")}>CLASSIC <small>4 PIXELS</small></button></div>
+              <div className="segmented"><button className={armModel === "slim" ? "selected" : ""} onClick={() => changeArmModel("slim")}>SLIM <small>3 PIXELS</small></button><button className={armModel === "classic" ? "selected" : ""} onClick={() => changeArmModel("classic")}>CLASSIC <small>4 PIXELS</small></button></div>
               <button className="primary-button" onClick={createDraft}><span>✦</span> CREATE TEXTURE DRAFT <b>→</b></button>
               <p className="engine-note">AI rendering will be added after the texture pipeline and model API are configured.</p>
             </section>
