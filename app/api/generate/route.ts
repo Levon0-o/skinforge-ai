@@ -5,9 +5,21 @@ export const runtime = "nodejs";
 export const maxDuration = 120;
 
 const MAX_PROMPT_LENGTH = 500;
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS_PER_WINDOW = 4;
+const requestWindows = new Map<string, { count: number; resetAt: number }>();
 
 export async function POST(request: Request) {
   try {
+    const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const now = Date.now();
+    const window = requestWindows.get(forwarded);
+    if (window && window.resetAt > now && window.count >= MAX_REQUESTS_PER_WINDOW) {
+      return NextResponse.json({ error: "Generation limit reached for this connection. Wait a few minutes and try again." }, { status: 429 });
+    }
+    if (!window || window.resetAt <= now) requestWindows.set(forwarded, { count: 1, resetAt: now + WINDOW_MS });
+    else requestWindows.set(forwarded, { count: window.count + 1, resetAt: window.resetAt });
+
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
