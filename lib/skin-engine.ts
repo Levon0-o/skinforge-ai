@@ -117,20 +117,20 @@ function paintTorso(ctx: CanvasRenderingContext2D, c: Palette, prompt: string) {
 function paintLeg(ctx: CanvasRenderingContext2D, x: number, y: number, c: Palette, prompt: string) {
   paintBoxFaces(ctx, { x, y, width: 4, depth: 4, height: 12 }, c.pants, c.pantsShade);
   // Front-facing knee seam and footwear accents.
-  fill(ctx, x + 4, y + 20, 4, 1, c.pantsShade);
-  fill(ctx, x + 4, y + 29, 4, 2, c.shoe);
+  fill(ctx, x + 4, y + 10, 4, 1, c.pantsShade);
+  fill(ctx, x + 4, y + 16, 4, 4, c.shoe);
   if (prompt.toLowerCase().includes("cargo")) {
-    fill(ctx, x + 4, y + 22, 1, 4, c.accent);
-    fill(ctx, x + 7, y + 22, 1, 4, c.pantsShade);
+    fill(ctx, x + 4, y + 7, 1, 4, c.accent);
+    fill(ctx, x + 7, y + 7, 1, 4, c.pantsShade);
   }
 }
 
 function paintArm(ctx: CanvasRenderingContext2D, x: number, y: number, c: Palette, prompt: string, armWidth: 3 | 4) {
   // Slim (Alex) arms use a 3-pixel front face; classic (Steve) arms use 4.
   paintBoxFaces(ctx, { x, y, width: armWidth, depth: 4, height: 12 }, c.shirt, c.shirtShade);
-  fill(ctx, x + 4, y + 29, armWidth, 3, c.skin);
-  fill(ctx, x + 4, y + 20, armWidth, 2, c.accent);
-  if (prompt.toLowerCase().includes("gloves")) fill(ctx, x + 4, y + 29, armWidth, 3, c.shoe);
+  fill(ctx, x + 4, y + 16, armWidth, 4, c.skin);
+  fill(ctx, x + 4, y + 14, armWidth, 2, c.accent);
+  if (prompt.toLowerCase().includes("gloves")) fill(ctx, x + 4, y + 16, armWidth, 4, c.shoe);
 }
 
 export function createSkinTexture(prompt: string, armModel: ArmModel = "classic"): HTMLCanvasElement {
