@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createSkinTexture, downloadSkin } from "@/lib/skin-engine";
 
 const presets = [
@@ -17,6 +17,13 @@ export default function Home() {
   const [textureUrl, setTextureUrl] = useState<string | null>(null);
   const [notice, setNotice] = useState("Local texture preview is ready. AI generation is not connected yet.");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (!generated) return;
+    const texture = createSkinTexture(prompt, armModel);
+    canvasRef.current = texture;
+    setTextureUrl(texture.toDataURL("image/png"));
+  }, [armModel]);
 
   function createDraft() {
     try {
