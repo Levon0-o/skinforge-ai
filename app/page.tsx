@@ -14,13 +14,15 @@ export default function Home() {
   const [prompt, setPrompt] = useState(presets[0].prompt);
   const [armModel, setArmModel] = useState<"slim" | "classic">("slim");
   const [generated, setGenerated] = useState(false);
+  const [textureUrl, setTextureUrl] = useState<string | null>(null);
   const [notice, setNotice] = useState("Local texture preview is ready. AI generation is not connected yet.");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   function createDraft() {
     try {
-      const texture = createSkinTexture(prompt);
+      const texture = createSkinTexture(prompt, armModel);
       canvasRef.current = texture;
+      setTextureUrl(texture.toDataURL("image/png"));
       setGenerated(true);
       setNotice("Texture draft created locally. This is a starter texture, not the final AI-generated skin.");
     } catch {
@@ -68,8 +70,8 @@ export default function Home() {
               <div className="panel-head"><div><span className="section-index">02</span><h2>Texture preview</h2></div><span className="tiny-status live"><i /> 64 × 64 CANVAS</span></div>
               <div className="preview-stage">
                 <div className="stage-grid" />
-                <div className="pixel-avatar" aria-label="Pixel character preview"><div className="pixel-head"><i/><i/></div><div className="pixel-body"><i/></div><div className="pixel-arms"><i/><i/></div><div className="pixel-legs"><i/><i/></div></div>
-                <span className="stage-caption">FRONT VIEW · CONCEPT PREVIEW</span>
+                {textureUrl ? <img className="texture-atlas" src={textureUrl} alt="Generated 64 by 64 Minecraft skin texture atlas" /> : <div className="empty-preview"><span>64×64</span><strong>NO TEXTURE YET</strong><small>CREATE A DRAFT TO VIEW THE UV ATLAS</small></div>}
+                <span className="stage-caption">JAVA SKIN UV ATLAS · NEAREST-NEIGHBOUR VIEW</span>
               </div>
               <div className="preview-footer"><div><span className="file-icon">▧</span><div><strong>{generated ? "skinforge-skin.png" : "No texture exported"}</strong><small>{generated ? "64 × 64 · PNG · local draft" : "Create a texture draft to begin"}</small></div></div><button className="export-button" onClick={exportSkin} disabled={!generated}>↓ EXPORT PNG</button></div>
               <div className="notice">{notice}</div>
