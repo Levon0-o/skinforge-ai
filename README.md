@@ -9,11 +9,11 @@ A Minecraft skin creation studio. The repository is the source of truth; Vercel 
 - Next.js + TypeScript application shell.
 - Dark, responsive skin-studio interface.
 - Prompt input and quick-start presets.
-- Slim / classic arm-model selection in the UI.
+- Slim (3-pixel) / classic (4-pixel) arm width is applied to generated arm UV regions.
 - Local 64×64 PNG texture draft and export.
-- Initial Java skin UV texture layout.
+- On-page preview displays the actual generated UV texture atlas with pixelated scaling.
 
-The current texture builder is deliberately a **local placeholder**, not an AI model. It does not yet produce a complete polished skin or implement a real 3D preview. AI generation, full UV validation, accurate arm-model mapping, 3D rendering, accounts and saved collections are planned next.
+The current texture builder is deliberately a **local placeholder**, not an AI model. It does not yet produce a complete polished skin or implement a real 3D preview. AI generation, comprehensive UV validation, more detailed prompt interpretation, 3D rendering, accounts and saved collections are planned next.
 
 ## Development
 
