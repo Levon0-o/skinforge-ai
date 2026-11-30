@@ -4,16 +4,19 @@ A Minecraft skin texture workshop built around a pixel-first editing surface.
 
 ## Current build
 
-- Responsive three-column pixel editor layout.
+- Responsive pixel-editor workstation with a split texture and player-preview layout.
 - Local, rule-based 64×64 starter texture painter.
-- Alex (slim) and Steve (classic) arm selection.
-- Click-to-paint pixel editing with a selectable colour palette.
+- Interactive 3D Minecraft player preview powered by skinview3d.
+- Drag-to-rotate and scroll-to-zoom controls in the player preview.
+- Alex (slim) and Steve (classic) model selection.
+- Click-and-drag pixel painting with a selectable colour palette.
+- Live 3D preview refreshes after a paint stroke is completed.
 - PNG export of the current edited 64×64 canvas.
 - No account system or external AI service is connected yet.
 
 ## Important limitations
 
-The starter texture builder interprets only a small set of prompt keywords. It is not an AI image-generation system and does not reliably understand arbitrary character descriptions. The current UV painter is an early prototype and still needs comprehensive validation against Minecraft Java's skin format and testing in-game. There is no 3D character preview yet.
+The starter texture builder interprets only a small set of prompt keywords. It is not an AI image-generation system and does not reliably understand arbitrary character descriptions. The UV painter is still an early prototype and needs comprehensive validation against Minecraft Java's skin format and testing in-game. The 3D viewer displays the supplied texture, but it does not validate whether every painted UV region is correct.
 
 ## Development
 
