@@ -18,9 +18,10 @@ export default function Home() {
   const [prompt, setPrompt] = useState(presets[0].prompt);
   const [armModel, setArmModel] = useState<"slim" | "classic">("slim");
   const [generated, setGenerated] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const [previewData, setPreviewData] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState(palette[2]);
-  const [notice, setNotice] = useState("Draft builder is local and rule-based. AI generation is not connected.");
+  const [notice, setNotice] = useState("AI generation is ready to connect. Add the private provider key in Vercel.");
   const sourceCanvas = useRef<HTMLCanvasElement | null>(null);
   const previewCanvas = useRef<HTMLCanvasElement | null>(null);
 
@@ -43,6 +44,43 @@ export default function Home() {
       setNotice("Local draft built. Click any pixel in the atlas to paint with the selected colour.");
     } catch {
       setNotice("Could not build the texture in this browser.");
+    }
+  }
+
+  async function generateWithAI() {
+    if (prompt.trim().length < 4) {
+      setNotice("Write a more detailed character description first.");
+      return;
+    }
+    setGenerating(true);
+    setNotice("AI is designing your skin texture. This can take up to two minutes.");
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: prompt.trim(), armModel })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Generation failed.");
+      const image = new Image();
+      image.src = result.image;
+      await new Promise<void>((resolve, reject) => {
+        image.onload = () => resolve();
+        image.onerror = () => reject(new Error("Could not load the generated texture."));
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = 64;
+      canvas.height = 64;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Canvas is unavailable in this browser.");
+      context.imageSmoothingEnabled = false;
+      context.drawImage(image, 0, 0, 64, 64);
+      showTexture(canvas);
+      setNotice("AI texture generated. Inspect the 3D preview, edit pixels, then export the PNG.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "AI generation failed. Please try again.");
+    } finally {
+      setGenerating(false);
     }
   }
 
@@ -107,8 +145,9 @@ export default function Home() {
             <button className={armModel === "slim" ? "chosen" : ""} onClick={() => chooseArm("slim")}>ALEX <small>3 PX</small></button>
             <button className={armModel === "classic" ? "chosen" : ""} onClick={() => chooseArm("classic")}>STEVE <small>4 PX</small></button>
           </div>
-          <button className="build-button" onClick={() => buildDraft()}><span>BUILD LOCAL DRAFT</span><b>↗</b></button>
-          <p className="local-note">This uses a basic local texture painter, not an AI model. Prompt interpretation is limited.</p>
+          <button className="build-button ai-build-button" onClick={generateWithAI} disabled={generating}><span>{generating ? "GENERATING YOUR SKIN..." : "GENERATE WITH AI"}</span><b>{generating ? "…" : "↗"}</b></button>
+          <button className="local-draft-button" onClick={() => buildDraft()} disabled={generating}>MAKE A QUICK LOCAL TEST DRAFT</button>
+          <p className="local-note">AI generation creates a texture from your description. Local test mode is only a basic fallback.</p>
         </aside>
 
         <section className="editor">
