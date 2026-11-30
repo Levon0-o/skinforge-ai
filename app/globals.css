@@ -25,3 +25,12 @@ button{cursor:pointer}
 footer{display:flex;align-items:center;gap:8px;color:#657180;font-size:8px;margin-top:22px}footer>span{color:var(--lime)}.footer-right{margin-left:auto;color:#505b68}
 @media(max-width:950px){.sidebar{width:190px}.content{padding:32px 24px}.topbar{padding:0 24px}.studio-grid{grid-template-columns:1fr}.preview-stage{min-height:300px}}
 @media(max-width:650px){.sidebar{display:none}.topbar{height:58px;padding:0 17px}.content{padding:27px 15px}.page-heading{align-items:flex-start}.step-count{display:none}.panel{padding:17px}.pipeline-steps{flex-wrap:wrap;gap:13px}.pipeline-line{display:none}.pipeline-step{min-width:42%}.footer-right{display:none}.page-heading h1{font-size:34px}}
+
+
+/* Real generated UV atlas preview */
+.pixel-avatar{display:none}
+.texture-atlas{position:relative;z-index:1;width:min(256px,70%);height:auto;aspect-ratio:1/1;object-fit:contain;image-rendering:pixelated;border:1px solid #536044;box-shadow:0 12px 40px #0009;background-color:#171d25;background-image:linear-gradient(45deg,#242c35 25%,transparent 25%),linear-gradient(-45deg,#242c35 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#242c35 75%),linear-gradient(-45deg,transparent 75%,#242c35 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.empty-preview{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;color:#667383;font-family:'DM Mono',monospace;text-align:center}
+.empty-preview span{display:grid;place-items:center;width:104px;height:104px;border:1px dashed #46515e;color:var(--lime);font-size:19px;background:#111720}
+.empty-preview strong{font-size:10px;letter-spacing:1px;color:#aab4c0}
+.empty-preview small{font-size:8px;letter-spacing:.7px}
