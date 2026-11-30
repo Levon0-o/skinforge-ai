@@ -97,3 +97,8 @@ button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea
 .viewer-caption{display:flex;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--line-soft);font:7px 'DM Mono',monospace;letter-spacing:.7px;color:#899181}
 @media(max-width:1250px){.editor-stage{grid-template-columns:1fr}.texture-stage{border-right:0;border-bottom:1px solid var(--line)}.texture-stage .canvas-area{min-height:350px}.preview-stage{min-height:390px}.player-viewer{min-height:340px}}
 @media(max-width:720px){.editor-stage{display:flex;flex-direction:column}.texture-stage .canvas-area{min-height:330px}.preview-stage{min-height:390px}.player-viewer,.skin-preview-canvas{min-height:340px}}
+
+.ai-build-button:disabled,.local-draft-button:disabled{opacity:.55;cursor:wait}
+.local-draft-button{width:100%;margin-top:7px;padding:9px 8px;border:1px solid #3c4437;background:transparent;color:#9da494;font:8px 'DM Mono',monospace;letter-spacing:.35px}
+.local-draft-button:hover:not(:disabled){border-color:#7c866c;color:#e3e3d8;background:#20251e}
+.ai-build-button{min-height:43px}
