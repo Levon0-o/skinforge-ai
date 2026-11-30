@@ -125,14 +125,15 @@ function paintLeg(ctx: CanvasRenderingContext2D, x: number, y: number, c: Palett
   }
 }
 
-function paintArm(ctx: CanvasRenderingContext2D, x: number, y: number, c: Palette, prompt: string) {
-  paintBoxFaces(ctx, { x, y, width: 4, depth: 4, height: 12 }, c.shirt, c.shirtShade);
-  fill(ctx, x + 4, y + 29, 4, 3, c.skin);
-  fill(ctx, x + 4, y + 20, 4, 2, c.accent);
-  if (prompt.toLowerCase().includes("gloves")) fill(ctx, x + 4, y + 29, 4, 3, c.shoe);
+function paintArm(ctx: CanvasRenderingContext2D, x: number, y: number, c: Palette, prompt: string, armWidth: 3 | 4) {
+  // Slim (Alex) arms use a 3-pixel front face; classic (Steve) arms use 4.
+  paintBoxFaces(ctx, { x, y, width: armWidth, depth: 4, height: 12 }, c.shirt, c.shirtShade);
+  fill(ctx, x + 4, y + 29, armWidth, 3, c.skin);
+  fill(ctx, x + 4, y + 20, armWidth, 2, c.accent);
+  if (prompt.toLowerCase().includes("gloves")) fill(ctx, x + 4, y + 29, armWidth, 3, c.shoe);
 }
 
-export function createSkinTexture(prompt: string, _armModel: ArmModel = "classic"): HTMLCanvasElement {
+export function createSkinTexture(prompt: string, armModel: ArmModel = "classic"): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = 64;
   canvas.height = 64;
@@ -146,8 +147,9 @@ export function createSkinTexture(prompt: string, _armModel: ArmModel = "classic
   paintTorso(ctx, c, prompt);
   paintLeg(ctx, 0, 16, c, prompt);
   paintLeg(ctx, 16, 48, c, prompt);
-  paintArm(ctx, 40, 16, c, prompt);
-  paintArm(ctx, 32, 48, c, prompt);
+  const armWidth = armModel === "slim" ? 3 : 4;
+  paintArm(ctx, 40, 16, c, prompt, armWidth);
+  paintArm(ctx, 32, 48, c, prompt, armWidth);
 
   // Transparent overlay regions are intentional where no outer garment is needed.
   // Add sleeve cuffs and a few shoulder pixels without obscuring the base texture.
