@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { createSkinTexture, downloadSkin } from "@/lib/skin-engine";
+import SkinPreview from "@/components/skin-preview";
 
 const presets = [
   { label: "Street", prompt: "Black oversized hoodie, red accents, dark cargo pants, middle-part brown hair" },
@@ -17,6 +18,7 @@ export default function Home() {
   const [prompt, setPrompt] = useState(presets[0].prompt);
   const [armModel, setArmModel] = useState<"slim" | "classic">("slim");
   const [generated, setGenerated] = useState(false);
+  const [previewData, setPreviewData] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState(palette[2]);
   const [notice, setNotice] = useState("Draft builder is local and rule-based. AI generation is not connected.");
   const sourceCanvas = useRef<HTMLCanvasElement | null>(null);
@@ -31,6 +33,7 @@ export default function Home() {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(texture, 0, 0, 64, 64);
     }
+    setPreviewData(texture.toDataURL("image/png"));
     setGenerated(true);
   }
 
@@ -71,6 +74,10 @@ export default function Home() {
     if (event.buttons === 1) paintPixel(event);
   }
 
+  function finishPainting() {
+    if (previewCanvas.current && generated) setPreviewData(previewCanvas.current.toDataURL("image/png"));
+  }
+
   function exportSkin() {
     if (sourceCanvas.current) downloadSkin(sourceCanvas.current);
   }
@@ -106,12 +113,24 @@ export default function Home() {
 
         <section className="editor">
           <div className="editor-bar"><div><span className="editor-dot" /> TEXTURE / BASE LAYER</div><div className="editor-tools"><span>ZOOM 8×</span><span>NEAREST</span></div></div>
-          <div className="canvas-area">
-            <div className="canvas-ruler top-ruler"><span>0</span><span>16</span><span>32</span><span>48</span><span>64</span></div>
-            <div className="canvas-wrap">
-              <canvas ref={previewCanvas} width={64} height={64} className={generated ? "skin-canvas" : "skin-canvas canvas-hidden"} onPointerDown={startPainting} onPointerMove={continuePainting} aria-label="Editable 64 by 64 skin texture atlas" />{!generated && <div className="canvas-empty"><div className="empty-swatch">64<small>PX</small></div><strong>YOUR TEXTURE GOES HERE</strong><span>Choose a starting point and build a local draft.</span></div>}
-            </div>
-            <div className="canvas-ruler bottom-ruler"><span>JAVA UV ATLAS</span><span>64 × 64</span></div>
+          <div className="editor-stage">
+            <section className="texture-stage">
+              <div className="stage-heading"><span>TEXTURE ATLAS</span><span>64 × 64</span></div>
+              <div className="canvas-area">
+                <div className="canvas-ruler top-ruler"><span>0</span><span>16</span><span>32</span><span>48</span><span>64</span></div>
+                <div className="canvas-wrap">
+                  <canvas ref={previewCanvas} width={64} height={64} className={generated ? "skin-canvas" : "skin-canvas canvas-hidden"} onPointerDown={startPainting} onPointerMove={continuePainting} onPointerUp={finishPainting} onPointerCancel={finishPainting} aria-label="Editable 64 by 64 skin texture atlas" />{!generated && <div className="canvas-empty"><div className="empty-swatch">64<small>PX</small></div><strong>YOUR TEXTURE GOES HERE</strong><span>Choose a starting point and build a local draft.</span></div>}
+                </div>
+                <div className="canvas-ruler bottom-ruler"><span>JAVA UV ATLAS</span><span>64 × 64</span></div>
+              </div>
+            </section>
+            <section className="preview-stage">
+              <div className="stage-heading"><span>PLAYER PREVIEW</span><span>3D / INTERACTIVE</span></div>
+              <div className="player-viewer">
+                {previewData ? <SkinPreview texture={previewData} armModel={armModel} /> : <div className="viewer-empty"><div className="viewer-placeholder">?</div><b>NO SKIN LOADED</b><span>Build a draft to preview your player.</span></div>}
+              </div>
+              <div className="viewer-caption"><span>DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span></div>
+            </section>
           </div>
           <div className="editor-footer"><div><b>{generated ? "UNSAVED CHANGES" : "NO DOCUMENT"}</b><span>{generated ? "Click pixels to edit · export when ready" : "Waiting for a local draft"}</span></div><button className="export-button" onClick={exportSkin} disabled={!generated}>EXPORT PNG <b>↓</b></button></div>
         </section>
