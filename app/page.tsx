@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import type { PointerEvent } from "react";
 import { createSkinTexture, downloadSkin } from "@/lib/skin-engine";
 
 const presets = [
@@ -47,7 +48,7 @@ export default function Home() {
     if (generated) buildDraft(next);
   }
 
-  function paintPixel(event: React.PointerEvent<HTMLCanvasElement>) {
+  function paintPixel(event: PointerEvent<HTMLCanvasElement>) {
     if (!generated) return;
     const canvas = previewCanvas.current;
     const ctx = canvas?.getContext("2d");
@@ -99,7 +100,7 @@ export default function Home() {
           <div className="canvas-area">
             <div className="canvas-ruler top-ruler"><span>0</span><span>16</span><span>32</span><span>48</span><span>64</span></div>
             <div className="canvas-wrap">
-              {generated ? <canvas ref={previewCanvas} width={64} height={64} className="skin-canvas" onPointerDown={paintPixel} aria-label="Editable 64 by 64 skin texture atlas" /> : <div className="canvas-empty"><div className="empty-swatch">64<small>PX</small></div><strong>YOUR TEXTURE GOES HERE</strong><span>Choose a starting point and build a local draft.</span></div>}
+              <canvas ref={previewCanvas} width={64} height={64} className={generated ? "skin-canvas" : "skin-canvas canvas-hidden"} onPointerDown={paintPixel} aria-label="Editable 64 by 64 skin texture atlas" />{!generated && <div className="canvas-empty"><div className="empty-swatch">64<small>PX</small></div><strong>YOUR TEXTURE GOES HERE</strong><span>Choose a starting point and build a local draft.</span></div>}
             </div>
             <div className="canvas-ruler bottom-ruler"><span>JAVA UV ATLAS</span><span>64 × 64</span></div>
           </div>
